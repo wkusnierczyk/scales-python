@@ -2,7 +2,7 @@
 
 A robust Python CLI tool that generates musical scales in standard notation (PDF) and audio (MIDI) using [Abjad](https://abjad.github.io/) and [LilyPond](https://lilypond.org/).
 
-This tool allows you to generate practice sheets or reference materials for a wide variety of scales and modes, optionally separating them into individual pages.
+This tool automatically handles music theory details (like diatonic respelling), safety checks for impossible notes (triple-sharps/flats), and professional typesetting (spacing and headers).
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ sudo apt-get install lilypond
 
 ## Usage
 
-Once installed, the command `scale-gen` is available in your terminal.
+Once installed, you can use the command `scale-gen` (or run `python scales.py`) in your terminal.
 
 ### Basic Example
 Generate a C Major scale (PDF only):
@@ -59,7 +59,7 @@ scale-gen --root "d'" --scale "minor_harmonic" --midi --output "d_harmonic"
 *Outputs: `d_harmonic.pdf` and `d_harmonic.midi`*
 
 ### Workbook Mode
-Generate **all** available scales for a specific root note, putting each scale on a separate page:
+Generate **all** available scales for a specific root note. This automatically formats the document with page breaks or vertical spacing.
 ```bash
 scale-gen --root "g'" --scale "all" --paged --output "g_scale_workbook"
 ```
@@ -69,7 +69,7 @@ scale-gen --root "g'" --scale "all" --paged --output "g_scale_workbook"
 ## Command Reference
 
 ```text
-usage: scale-gen [-h] [--root ROOT] [--scale SCALE] [--paper {a4,letter}] 
+usage: scales.py [-h] [--root ROOT] [--scale SCALE] [--paper {a4,letter}] 
                  [--paged] [--midi] [--output OUTPUT]
 
 options:
@@ -77,9 +77,9 @@ options:
   --root ROOT          Root note in LilyPond format (default: c')
   --scale SCALE        Scale type or 'all' (default: major)
   --paper {a4,letter}  Paper size (default: a4)
-  --paged              If set, puts each scale on a new page (useful for 'all')
-  --midi               Generate a MIDI audio file alongside the PDF
-  --output OUTPUT      Output filename without extension (default: scales)
+  --paged              If set, puts each scale on a new page.
+  --midi               Generate a MIDI audio file alongside the PDF.
+  --output OUTPUT      Output filename without extension (default: scales).
 ```
 
 ---
@@ -95,12 +95,6 @@ When specifying the `--root`, use standard LilyPond absolute pitch notation:
 | **Octave Down** | `c` | Low C |
 | **Sharps** | `fs'` | F-sharp (think "F sharp") |
 | **Flats** | `bf'` | B-flat (think "B flat") |
-
-**Examples:**
-* `c'` (Middle C)
-* `cs'` (C-sharp above Middle C)
-* `df'` (D-flat above Middle C)
-* `a,,` (Very low A)
 
 ---
 
