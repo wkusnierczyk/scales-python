@@ -1,6 +1,6 @@
 # Musical Scale Generator
 
-A robust Python CLI tool that generates musical scales in standard notation (PDF) and audio (MIDI) using [Abjad](https://abjad.github.io/) and [LilyPond](https://lilypond.org/).
+A Python CLI tool that generates musical scales in standard notation (PDF) and audio (MIDI) using [Abjad](https://abjad.github.io/) and [LilyPond](https://lilypond.org/).
 
 This tool automatically handles music theory details (like diatonic respelling), safety checks for impossible notes (triple-sharps/flats), and professional typesetting (spacing and headers).
 
