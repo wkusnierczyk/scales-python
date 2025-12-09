@@ -1,25 +1,31 @@
-# Musical Scale Generator
+# scales-python
 
 A Python CLI tool that generates musical scales in standard notation (PDF) and audio (MIDI) using [Abjad](https://abjad.github.io/) and [LilyPond](https://lilypond.org/).
 
-This tool automatically handles music theory details (like diatonic respelling), safety checks for impossible notes (triple-sharps/flats), and professional typesetting (spacing and headers).
+This tool automatically handles music theory details (like diatonic respelling) and safety checks for impossible notes (triple-sharps/flats).
 
 ## Prerequisites
 
-**CRITICAL**: You must install LilyPond on your system first. It is **not** a Python package and cannot be installed via pip.
+**CRITICAL**: You must install LilyPond on your system first. It is **not** a Python package and cannot be installed via `pip`.
+(There _is_ a python package `lilypond` available through `pip`, but it is not what you need.)
 
 ### macOS
 ```bash
 brew install lilypond
 ```
 
+**Note**  
+You need to have [`homebrew`](https://brew.sh/) installed.
+
 ### Linux (Debian/Ubuntu)
+
 ```bash
 sudo apt-get update
 sudo apt-get install lilypond
 ```
 
 ### Windows
+
 1. Download the installer from [lilypond.org](https://lilypond.org/download.html).
 2. Run the installer.
 3. **Important**: Add the LilyPond `bin` folder to your System PATH environment variable so Python can see it.
@@ -30,12 +36,13 @@ sudo apt-get install lilypond
 
 1. Clone this repository:
    ```bash
-   git clone <your-repo-url>
-   cd musical-scale-generator
+   git clone github.com/wkusnierczyk/scales-python
+   cd scales-python
    ```
 
 2. **Install Python Dependencies** (Abjad):
-   Since this project uses a `pyproject.toml` file, you can install all required libraries with one command. We recommend installing in "editable" mode (`-e`) so you can modify the script if needed.
+   Since this project uses a `pyproject.toml` file, you can install all required libraries with one command.
+   We recommend installing in _editable_ mode (`-e`) so you that can modify the script if needed.
 
    ```bash
    pip install -e .
@@ -47,25 +54,26 @@ sudo apt-get install lilypond
 
 ## Usage
 
-Once installed, you can use the command `scale-gen` (or run `python scales.py`) in your terminal.
+Use the command `scales` (or run `python scales.py`) from the command line.
 
 ### Basic Example
 Generate a C Major scale (PDF only):
 ```bash
-scale-gen --root "c'" --scale "major"
+scales --root "c'" --scale "major"
 ```
+*Outputs: `c_major.pdf`*
 
 ### Generate Audio (MIDI)
 Generate a D Harmonic Minor scale with a MIDI file for playback:
 ```bash
-scale-gen --root "d'" --scale "minor_harmonic" --midi --output "d_harmonic"
+scales --root "d'" --scale "minor_harmonic" --midi --output "d_harmonic"
 ```
 *Outputs: `d_harmonic.pdf` and `d_harmonic.midi`*
 
 ### Workbook Mode
 Generate **all** available scales for a specific root note. This automatically formats the document with page breaks or vertical spacing.
 ```bash
-scale-gen --root "g'" --scale "all" --paged --output "g_scale_workbook"
+scales --root "g'" --scale "all" --paged --output "g_scale_workbook"
 ```
 
 ---
