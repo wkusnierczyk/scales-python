@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Abjad / LilyPond outputs
+*.ly
+*.log
+*.pdf
+*.bm
+
+# OS
+.DS_Store

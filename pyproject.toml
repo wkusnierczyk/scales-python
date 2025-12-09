@@ -1,0 +1,8 @@
+[project]
+name = "scales"
+version = "0.1.0"
+description = "Musical scale notes generator"
+requires-python = ">=3.13"
+dependencies = [
+    "abjad>=3.31",
+]
