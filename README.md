@@ -6,7 +6,7 @@ This tool automatically handles music theory details (like diatonic respelling),
 
 ## Prerequisites
 
-**CRITICAL**: You must install LilyPond on your system. It is **not** a Python package and cannot be installed via pip.
+**CRITICAL**: You must install LilyPond on your system first. It is **not** a Python package and cannot be installed via pip.
 
 ### macOS
 ```bash
@@ -34,10 +34,14 @@ sudo apt-get install lilypond
    cd musical-scale-generator
    ```
 
-2. Install the package (editable mode recommended):
+2. **Install Python Dependencies** (Abjad):
+   Since this project uses a `pyproject.toml` file, you can install all required libraries with one command. We recommend installing in "editable" mode (`-e`) so you can modify the script if needed.
+
    ```bash
    pip install -e .
    ```
+   
+   *This command reads `pyproject.toml` and installs `abjad` automatically.*
 
 ---
 
@@ -114,4 +118,3 @@ You can use any of the following names with the `--scale` argument:
 
 ## License
 MIT
-
