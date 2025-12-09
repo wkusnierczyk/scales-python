@@ -21,4 +21,4 @@ jobs:
 
     - name: Run Smoke Test
       # Generates a C Major PDF to ensure no crashes
-      run: scale-gen --root "c'" --scale "major"
+      run: scales --root "c'" --scale "major"
