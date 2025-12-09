@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-scale-gen = "scales:main"
+scales = "scales:main"
 
 [tool.setuptools]
 py-modules = ["scales"]
