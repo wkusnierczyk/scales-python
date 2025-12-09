@@ -28,13 +28,8 @@ if not shutil.which("lilypond"):
         os.environ["PATH"] = os.pathsep.join(full_path_list)
 
 
-# --- 2. HELPER CLASS ---
+# --- 2. HELPER CLASS (Bypasses Abjad type checks) ---
 class RawLilyPond:
-    """
-    A simple wrapper to insert raw LilyPond code (like \pageBreak)
-    anywhere in the file structure, bypassing Abjad's type checks.
-    """
-
     def __init__(self, text):
         self.text = text
 
@@ -183,8 +178,10 @@ def create_lilypond_file(scales_data, paper_size, separate_pages, header_title_m
     paper_block.items.append(r'right-margin = 20\mm')
 
     # 3. GLOBAL LAYOUT
+    # We add 'line-break-permission = ##f' to FORCE one line per score.
     layout_block = abjad.Block(name="layout")
     layout_block.items.append(r"indent = 0\mm")
+    layout_block.items.append(r"\context { \Score \override NonMusicalPaperColumn.line-break-permission = ##f }")
 
     file_items = [header_block, paper_block, layout_block]
 
@@ -210,13 +207,10 @@ def create_lilypond_file(scales_data, paper_size, separate_pages, header_title_m
         score = abjad.Score([staff])
         file_items.append(score)
 
-        # --- ROBUST SEPARATION LOGIC ---
         if idx < len(scales_data) - 1:
             if separate_pages:
-                # Use our Custom Wrapper to insert the break
                 file_items.append(RawLilyPond(r"\pageBreak"))
             else:
-                # Use our Custom Wrapper for spacing
                 file_items.append(RawLilyPond(r"\vspace #3"))
 
     return abjad.LilyPondFile(items=file_items)
